@@ -15,7 +15,7 @@ export default function CopyModeSelector({
   const activeMode = copyModes.find((value) => value.value === mode);
 
   return (
-    <div className="w-60 md:w-100 items-center gap-4 bg-[#e1e4ee] dark:bg-[#1b2338] rounded-full transition-all mb-6 md:mb-0 px-5 hidden md:flex">
+    <div className="w-60 md:w-100 items-center gap-4 bg-card text-text/70 border border-card-border rounded-full transition-all mb-6 md:mb-0 px-5 hidden md:flex">
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           className="w-6 opacity-60"
@@ -24,7 +24,11 @@ export default function CopyModeSelector({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.6 }}
         >
-          <Papicons name={activeMode?.icon ?? 'code'} className="opacity-60" size={28} />
+          <Papicons
+            name={activeMode?.icon ?? 'code'}
+            className="opacity-60"
+            size={28}
+          />
         </motion.div>
       </AnimatePresence>
 

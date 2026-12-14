@@ -5,3 +5,5 @@ export type Icon = {
 };
 
 export type CopyMode = 'svg' | 'jsx' | 'name' | 'react';
+
+export type ColorScheme = 'light' | 'dark' | 'auto';

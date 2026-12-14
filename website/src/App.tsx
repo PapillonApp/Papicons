@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
-import toast, { Toaster } from 'react-hot-toast';
 import './style.css';
+import { useEffect, useMemo, useState } from 'react';
+import { Toaster } from 'react-hot-toast';
 import CopyModeSelector from './components/CopyModeSelector';
 import Footer from './components/Footer';
 import Header from './components/Header';
@@ -8,34 +8,34 @@ import Hero from './components/Hero';
 import IconList from './components/IconList';
 import SearchInput from './components/SearchInput';
 import { icons } from './data/icons';
-import type { CopyMode } from './types';
+import { ColorScheme, CopyMode } from './types';
 import { normalizeForSearch, tokenizeForSearch } from './utils/search';
 
 export default function App() {
   const [query, setQuery] = useState('');
   const [copyMode, setCopyMode] = useState<CopyMode>('svg');
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    if (typeof window === 'undefined') {
-      return false;
-    }
+
+  const getColorScheme = (): ColorScheme => {
+    if (typeof window === 'undefined') return 'auto';
     const storedTheme = window.localStorage.getItem('papicons-theme');
-    if (storedTheme === 'dark') {
-      return true;
-    }
-    if (storedTheme === 'light') {
-      return false;
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+    if (storedTheme === 'dark' || storedTheme === 'light') return storedTheme;
+    return 'auto';
+  };
+
+  const updateColorScheme = (scheme: ColorScheme) => {
+    if (typeof window === 'undefined') return;
+
+    if (scheme === 'auto') document.body.style.colorScheme = 'light dark';
+    else document.body.style.colorScheme = scheme;
+
+    window.localStorage.setItem('papicons-theme', scheme);
+  };
+
+  const [colorSchema, setColorScheme] = useState<ColorScheme>(getColorScheme());
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', isDarkMode);
-    window.localStorage.setItem(
-      'papicons-theme',
-      isDarkMode ? 'dark' : 'light'
-    );
-  }, [isDarkMode]);
+    updateColorScheme(colorSchema);
+  }, [colorSchema]);
 
   const filteredIcons = useMemo(() => {
     const normalizedQuery = normalizeForSearch(query);
@@ -61,16 +61,13 @@ export default function App() {
   }, [query]);
 
   return (
-    <main className="flex justify-center bg-[#f0f2f9] dark:bg-[#0d1220] text-[#071833] dark:text-[#e7ebff] min-h-screen transition-colors">
+    <main className="flex justify-center min-h-screen transition-colors">
       <div className="w-full max-w-5xl m-8 md:m-16 gap-2 md:gap-6 flex flex-col">
-        <Header
-          isDarkMode={isDarkMode}
-          onToggleDarkMode={() => setIsDarkMode((value) => !value)}
-        />
+        <Header colorScheme={colorSchema} setColorScheme={setColorScheme} />
         <Hero />
 
         <div className="min-h-screen gap-4 flex flex-col">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 sticky top-0 z-20 py-5 px-2 bg-linear-to-b from-background">
             <SearchInput
               value={query}
               onChange={(event) => setQuery(event.target.value)}
