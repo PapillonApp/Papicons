@@ -10,8 +10,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@getpapillon/papicons': path.resolve(__dirname, '../src')
-    }
+      '@getpapillon/papicons': path.resolve(__dirname, '../src'),
+    },
   },
-  base: '/'
+  base: '/',
 });
