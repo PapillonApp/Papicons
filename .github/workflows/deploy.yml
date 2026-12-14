@@ -56,6 +56,10 @@ jobs:
         with:
           path: ./website/dist
 
+      # shortcut: fixed wait can still race under a slow API; upgrade to a retry loop if it recurs
+      - name: Wait for artifact metadata to propagate
+        run: sleep 10
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
